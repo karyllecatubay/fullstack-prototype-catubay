@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Stack App (Student Build)</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="not-authenticated">
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#/">Full-Stack App (Catubay)</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                    <li class="nav-item role-logged-out">
+                        <a class="nav-link" href="#/login">Login</a>
+                    </li>
+                    <li class="nav-item role-logged-out">
+                        <a class="nav-link" href="#/register">Register</a>
+                    </li>
+                    
+                    
+                    <li class="nav-item role-admin">
+                        <a class="nav-link" href="#/employees">Employees</a>
+                    </li>
+                    <li class="nav-item role-admin">
+                        <a class="nav-link" href="#/accounts">Accounts</a>
+                    </li>
+                    <li class="nav-item role-admin">
+                        <a class="nav-link" href="#/departments">Departments</a>
+                    </li>
+                    
+                    <li class="nav-item dropdown role-logged-in">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <span id="navbar-username">User</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#/profile">Profile</a></li>
+                            <li><a class="dropdown-item" href="#/requests">My Requests</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="logout-btn">Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container my-4">
+        <!-- Home Page -->
+        <section id="home-page" class="page active">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="mb-4">Welcome to Full-Stack App</h1>
+                    <p class="lead">A static prototype before backend integration. Simulates:</p>
+                    <ul class="list-unstyled ms-4">
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Email registration + fake verification</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Login with JWT-like token simulation</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> Role-based UI (Admin/User)</li>
+                        <li><i class="bi bi-check-circle-fill text-success"></i> CRUD for Employees, Departments, Requests</li>
+                    </ul>
+                    <div class="alert alert-info mt-4">
+                        <i class="bi bi-info-circle-fill"></i> <strong>Note:</strong> All data is stored in <code>localStorage</code>. Refresh to reset.
+                    </div>
+                    <button class="btn btn-primary" onclick="navigateTo('#/register')">Get Started →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Page -->
+        <section id="register-page" class="page">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h2 class="card-title mb-4">Register Account</h2>
+                            <form id="register-form">
+                                <div class="mb-3">
+                                    <label for="reg-firstname" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="reg-firstname" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="reg-lastname" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="reg-lastname" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="reg-email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="reg-email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="reg-password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="reg-password" minlength="6" required>
+                                    <div class="form-text">Minimum 6 characters</div>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-success">Sign Up</button>
+                                    <button type="button" class="btn btn-secondary" onclick="navigateTo('#/login')">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verify Email Page -->
+        <section id="verify-email-page" class="page">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h2 class="card-title mb-4">Verify Your Email</h2>
+                            <div class="alert alert-success">
+                                <i class="bi bi-check-circle-fill"></i> A verification link has been sent to <strong id="verify-email-display"></strong>.
+                            </div>
+                            <p>For demo purposes, click below to simulate verification:</p>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success" id="simulate-verify-btn">
+                                    <i class="bi bi-check-circle"></i> Simulate Email Verification
+                                </button>
+                                <button class="btn btn-secondary" onclick="navigateTo('#/login')">Go to Login</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login-page" class="page">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h2 class="card-title mb-4">Login</h2>
+                            <div id="login-success-msg" class="alert alert-success d-none">
+                                <i class="bi bi-check-circle-fill"></i> Email verified! You may now log in.
+                            </div>
+                            <form id="login-form">
+                                <div class="mb-3">
+                                    <label for="login-email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="login-email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="login-password" class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="login-password" required>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary">Login</button>
+                                    <button type="button" class="btn btn-secondary" onclick="navigateTo('#/')">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile-page" class="page">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h2 class="card-title mb-4">My Profile</h2>
+                            <div id="profile-content">
+                                <!-- Dynamic content -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Employees Page (Admin) -->
+        <section id="employees-page" class="page">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="card-title mb-0">Employees</h2>
+                        <button class="btn btn-success" onclick="openEmployeeModal(); showModal('employeeModal');">
+                            <i class="bi bi-plus-circle"></i> Add Employee
+                        </button>
+                    </div>
+                    <div id="employees-content">
+                        <!-- Dynamic table -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Departments Page (Admin) -->
+        <section id="departments-page" class="page">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="card-title mb-0">Departments</h2>
+                        <button class="btn btn-success" onclick="openDepartmentModal(); showModal('departmentModal');">
+                            <i class="bi bi-plus-circle"></i> Add Department
+                        </button>
+                    </div>
+                    <div id="departments-content">
+                        <!-- Dynamic table -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accounts Page (Admin) -->
+        <section id="accounts-page" class="page">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="card-title mb-0">Accounts</h2>
+                        <button class="btn btn-success" onclick="openAccountModal(); showModal('accountModal');">
+                            <i class="bi bi-plus-circle"></i> Add Account
+                        </button>
+                    </div>
+                    <div id="accounts-content">
+                        <!-- Dynamic table -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Requests Page -->
+        <section id="requests-page" class="page">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="card-title mb-0">My Requests</h2>
+                        <button class="btn btn-success" onclick="openRequestModal(); showModal('requestModal');">
+                            <i class="bi bi-plus-circle"></i> New Request
+                        </button>
+                    </div>
+                    <div id="requests-content">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+        <div id="toast" class="toast" role="alert">
+            <div class="toast-header">
+                <strong class="me-auto">Notification</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body" id="toast-body">
+                Message
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Modal -->
+    <div class="cm-modal" id="employeeModal" tabindex="-1">
+        <div class="cm-dialog">
+            <div class="cm-content">
+                <div class="cm-header">
+                    <h5 class="modal-title" id="employeeModalTitle">Add Employee</h5>
+                    <button type="button" class="cm-close" onclick="hideModal(this.closest('.cm-modal').id)">&times;</button>
+                </div>
+                <div class="cm-body">
+                    <div id="employee-form">
+                        <input type="hidden" id="employee-id-hidden">
+                        <div class="mb-3">
+                            <label for="employee-id" class="form-label">Employee ID</label>
+                            <input type="text" class="form-control" id="employee-id">
+                        </div>
+                        <div class="mb-3">
+                            <label for="employee-email" class="form-label">User Email</label>
+                            <input type="email" class="form-control" id="employee-email">
+                            <div class="form-text">Must match an existing account</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="employee-position" class="form-label">Position</label>
+                            <input type="text" class="form-control" id="employee-position">
+                        </div>
+                        <div class="mb-3">
+                            <label for="employee-department" class="form-label">Department</label>
+                            <select class="form-select" id="employee-department">
+                                <option value="">Select Department</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="employee-hiredate" class="form-label">Hire Date</label>
+                            <input type="date" class="form-control" id="employee-hiredate">
+                        </div>
+                    </div>
+                </div>
+                <div class="cm-footer">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal(this.closest('.cm-modal').id)">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveEmployee()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Department Modal -->
+    <div class="cm-modal" id="departmentModal" tabindex="-1">
+        <div class="cm-dialog">
+            <div class="cm-content">
+                <div class="cm-header">
+                    <h5 class="modal-title" id="departmentModalTitle">Add Department</h5>
+                    <button type="button" class="cm-close" onclick="hideModal(this.closest('.cm-modal').id)">&times;</button>
+                </div>
+                <div class="cm-body">
+                    <div id="department-form">
+                        <input type="hidden" id="department-id-hidden">
+                        <div class="mb-3">
+                            <label for="department-name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="department-name">
+                        </div>
+                        <div class="mb-3">
+                            <label for="department-description" class="form-label">Description</label>
+                            <textarea class="form-control" id="department-description" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="cm-footer">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal(this.closest('.cm-modal').id)">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveDepartment()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div class="cm-modal" id="accountModal" tabindex="-1">
+        <div class="cm-dialog">
+            <div class="cm-content">
+                <div class="cm-header">
+                    <h5 class="modal-title" id="accountModalTitle">Add Account</h5>
+                    <button type="button" class="cm-close" onclick="hideModal(this.closest('.cm-modal').id)">&times;</button>
+                </div>
+                <div class="cm-body">
+                    <div id="account-form">
+                        <input type="hidden" id="account-id-hidden">
+                        <div class="mb-3">
+                            <label for="account-firstname" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="account-firstname">
+                        </div>
+                        <div class="mb-3">
+                            <label for="account-lastname" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="account-lastname">
+                        </div>
+                        <div class="mb-3">
+                            <label for="account-email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="account-email">
+                        </div>
+                        <div class="mb-3" id="account-password-group">
+                            <label for="account-password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="account-password" minlength="6">
+                            <div class="form-text">Minimum 6 characters</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="account-role" class="form-label">Role</label>
+                            <select class="form-select" id="account-role">
+                                <option value="User">User</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="account-verified">
+                            <label class="form-check-label" for="account-verified">Verified</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="cm-footer">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal(this.closest('.cm-modal').id)">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveAccount()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reset Password Modal -->
+    <div class="cm-modal" id="resetPasswordModal" tabindex="-1">
+        <div class="cm-dialog">
+            <div class="cm-content">
+                <div class="cm-header">
+                    <h5 class="modal-title">Reset Password</h5>
+                    <button type="button" class="cm-close" onclick="hideModal(this.closest('.cm-modal').id)">&times;</button>
+                </div>
+                <div class="cm-body">
+                    <div id="reset-password-form">
+                        <input type="hidden" id="reset-account-id">
+                        <div class="mb-3">
+                            <label for="reset-new-password" class="form-label">New Password</label>
+                            <input type="password" class="form-control" id="reset-new-password" minlength="6">
+                            <div class="form-text">Minimum 6 characters</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cm-footer">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal(this.closest('.cm-modal').id)">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="confirmResetPassword()">Reset Password</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Request Modal -->
+    <div class="cm-modal" id="requestModal" tabindex="-1">
+        <div class="cm-dialog cm-dialog-lg">
+            <div class="cm-content">
+                <div class="cm-header">
+                    <h5 class="modal-title">New Request</h5>
+                    <button type="button" class="cm-close" onclick="hideModal(this.closest('.cm-modal').id)">&times;</button>
+                </div>
+                <div class="cm-body">
+                    <div id="request-form">
+                        <div class="mb-3">
+                            <label for="request-type" class="form-label">Type</label>
+                            <select class="form-select" id="request-type">
+                                <option value="">Select Type</option>
+                                <option value="Equipment">Equipment</option>
+                                <option value="Leave">Leave</option>
+                                <option value="Resources">Resources</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Items</label>
+                            <div id="request-items-container">
+                                <!-- Dynamic items -->
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="addRequestItem()">
+                                <i class="bi bi-plus"></i> Add Item
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="cm-footer">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal(this.closest('.cm-modal').id)">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitRequest()">Submit Request</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="cm-modal" id="editProfileModal" tabindex="-1">
+        <div class="cm-dialog">
+            <div class="cm-content">
+                <div class="cm-header">
+                    <h5 class="modal-title">Edit Profile</h5>
+                    <button type="button" class="cm-close" onclick="hideModal(this.closest('.cm-modal').id)">&times;</button>
+                </div>
+                <div class="cm-body">
+                    <form id="edit-profile-form">
+                        <div class="mb-3">
+                            <label for="edit-profile-firstname" class="form-label">First Name</label>
+                            <input type="text" class="form-control" id="edit-profile-firstname">
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit-profile-lastname" class="form-label">Last Name</label>
+                            <input type="text" class="form-control" id="edit-profile-lastname">
+                        </div>
+                    </form>
+                </div>
+                <div class="cm-footer">
+                    <button type="button" class="btn btn-secondary" onclick="hideModal(this.closest('.cm-modal').id)">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProfileEdit()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
